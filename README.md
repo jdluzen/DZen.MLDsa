@@ -221,6 +221,8 @@ The SIMD self-test also launches a child process with hardware intrinsics disabl
 
 The standard run checks the 100-iteration CCTV digest. Run the longer accumulated vectors and the exhaustive field-operation vector separately:
 
+The test project uses a separate `Test`-configuration library for access to internals. That library is optimized by default, including when built from the Release test project. Rebuild the test executable after updating; an already-running test keeps its existing binaries.
+
 ```powershell
 dotnet run --project .\tests\DZen.MLDsa.Tests -c Release -- --cctv-10000
 dotnet run --project .\tests\DZen.MLDsa.Tests -c Release -- --cctv-10000-scalar
@@ -230,7 +232,7 @@ dotnet run --project .\tests\DZen.MLDsa.Tests -c Release -- --cctv-field-ops
 
 The 10,000-iteration vectors are suitable for CI; 60,000,000 iterations are a long development/soak test and run independently for each parameter set. The exhaustive field test covers the shared ML-DSA-65/87 `gamma2` arithmetic once alongside ML-DSA-44, streaming the documented decimal encoding into SHAKE128 without storing the generated input.
 
-The 100- and 10,000-iteration accumulated digests and the exhaustive field-operation digest have been run successfully. In an earlier Release run on the benchmark machine, each 10,000-iteration segment took 3.76 seconds (ML-DSA-44), 5.72 seconds (ML-DSA-65), and 7.67 seconds (ML-DSA-87) with Auto; forced scalar took 3.96, 6.02, and 8.13 seconds. The test runs parameter sets sequentially and prints the current set, so timings from different set labels are not directly comparable. Extrapolating those short runs, 60,000,000 iterations may take about 6.3, 9.5, and 12.8 hours per set respectively (about 28.6 hours total); actual soak-test duration varies with CPU load, power/thermal limits, and runtime conditions.
+The 100- and 10,000-iteration accumulated digests and the exhaustive field-operation digest have been run successfully. In an earlier Release run on the benchmark machine, each 10,000-iteration segment took 3.76 seconds (ML-DSA-44), 5.72 seconds (ML-DSA-65), and 7.67 seconds (ML-DSA-87) with Auto; forced scalar took 3.96, 6.02, and 8.13 seconds. A later optimized Release test build measured 3.78, 4.70, and 6.15 seconds with Auto on the same machine. Before the `Test` configuration was optimized, the Release test executable could instead use an unoptimized library and run substantially slower. The test runs parameter sets sequentially and prints the current set, so timings from different set labels are not directly comparable. Extrapolating the later short run, 60,000,000 iterations may take about 6.3, 7.8, and 10.2 hours per set respectively (about 24.4 hours total); actual soak-test duration varies with CPU load, power/thermal limits, and runtime conditions.
 
 ### Optional Rust interoperability
 

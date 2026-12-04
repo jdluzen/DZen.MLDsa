@@ -6,6 +6,7 @@
     <Nullable>disable</Nullable>
     <DebugSymbols>true</DebugSymbols>
     <DebugType>portable</DebugType>
+    <Optimize Condition="'$(Configuration)' == 'Test' and '$(Optimize)' == ''">true</Optimize>
     <PackageId>DZen.MLDsa</PackageId>
     <Version>1.0.0</Version>
     <IncludeSymbols>true</IncludeSymbols>

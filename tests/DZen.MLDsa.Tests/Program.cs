@@ -68,6 +68,15 @@ static void Require(bool condition, string description)
     if (!condition) throw new Exception(description);
 }
 
+static void TestLibraryOptimization()
+{
+#if !DEBUG
+    var debugging = typeof(MlDsa).Assembly.GetCustomAttribute<DebuggableAttribute>();
+    Require(debugging?.IsJITOptimizerDisabled != true,
+        "Release tests must use an optimized ML-DSA library.");
+#endif
+}
+
 static void AllocationProfile()
 {
     Console.WriteLine($"{System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription}; {System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture}; 100 operations after 32 warmups; bytes/op");
@@ -1175,6 +1184,7 @@ if (args.Length != 0)
             PreHashBufferTests();
             break;
         case "--simd-self-test":
+            TestLibraryOptimization();
             PolynomialKernelTests();
             ImplementationEquivalenceTests();
             AutoFallbackTests();
@@ -1207,6 +1217,7 @@ if (args.Length != 0)
     return;
 }
 
+TestLibraryOptimization();
 PolynomialKernelTests();
 ImplementationEquivalenceTests();
 AutoFallbackTests();
