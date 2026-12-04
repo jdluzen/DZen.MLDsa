@@ -191,6 +191,7 @@ To validate the packed `1.0.0` package through a separate public-API consumer, c
 
 ```powershell
 dotnet pack .\src\DZen.MLDsa\DZen.MLDsa.csproj -c Release -o .\artifacts
+# Produces both DZen.MLDsa.1.0.0.nupkg and DZen.MLDsa.1.0.0.snupkg (portable PDB symbols).
 $packageFeed = (Resolve-Path .\artifacts).Path
 $packageCache = Join-Path $env:TEMP ("DZen.MLDsa-consumer-" + [guid]::NewGuid().ToString("N"))
 dotnet restore .\tests\DZen.MLDsa.PackageConsumer\DZen.MLDsa.PackageConsumer.csproj `

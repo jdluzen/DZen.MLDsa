@@ -4,9 +4,14 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>portable</DebugType>
     <PackageId>DZen.MLDsa</PackageId>
     <Version>1.0.0</Version>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <Authors>Joe Dluzen</Authors>
+    <Copyright>Copyright (c) 2026 Joe Dluzen</Copyright>
     <Description>Managed implementation of FIPS 204 ML-DSA signatures with scalar and optional x86 SIMD polynomial arithmetic.</Description>
     <PackageTags>ML-DSA;MLDSA;post-quantum;cryptography;digital-signature;FIPS-204</PackageTags>
     <PackageProjectUrl>https://github.com/jdluzen/DZen.MLDsa</PackageProjectUrl>
