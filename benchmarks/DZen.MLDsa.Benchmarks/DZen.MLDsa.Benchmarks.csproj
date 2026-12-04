@@ -2,7 +2,7 @@
 
   <ItemGroup>
     <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
-    <ProjectReference Include="..\..\src\DZen.MLDsa\DZen.MLDsa.csproj" />
+    <ProjectReference Include="..\DZen.MLDsa.BenchmarkLibrary\DZen.MLDsa.BenchmarkLibrary.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

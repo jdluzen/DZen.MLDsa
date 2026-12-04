@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <DZenMLDsaExposeBenchmarkInternals>true</DZenMLDsaExposeBenchmarkInternals>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <Import Project="..\..\src\DZen.MLDsa\DZen.MLDsa.csproj" />
+
+  <ItemGroup>
+    <Compile Include="..\..\src\DZen.MLDsa\**\*.cs" Exclude="..\..\src\DZen.MLDsa\bin\**;..\..\src\DZen.MLDsa\obj\**" />
+  </ItemGroup>
+</Project>

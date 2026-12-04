@@ -89,6 +89,8 @@ The selected enum is then stored per instance and passed into shared `Polynomial
 
 The BenchmarkDotNet project measures individual polynomial kernels and key generation, deterministic signing, and verification for every supported implementation and parameter set. It also retains the inverse-NTT cached-index experiment, checks its output, and captures JIT disassembly.
 
+Benchmarks compile the library source into a separate benchmark-only assembly with internal access; the release package does not grant that access. Run benchmarks in Release configuration for optimized code.
+
 ```powershell
 dotnet run --project .\benchmarks\DZen.MLDsa.Benchmarks -c Release -- --filter "*PolynomialKernelBenchmarks*"
 dotnet run --project .\benchmarks\DZen.MLDsa.Benchmarks -c Release -- --filter "*MlDsaBenchmarks*"
