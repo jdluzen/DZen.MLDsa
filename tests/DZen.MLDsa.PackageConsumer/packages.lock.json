@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net8.0": {
+      "DZen.MLDsa": {
+        "type": "Direct",
+        "requested": "[1.0.0, )",
+        "resolved": "1.0.0",
+        "contentHash": "kFpSHG8BnQcf75axN8VyU0W9QG62vSPLS+ipmtzJpLKoa+8bfsqsX1J7iLb+Z/woPWr8scqPYZgH6qk/g+pLmw==",
+        "dependencies": {
+          "SHA3": "1.1.0"
+        }
+      },
+      "SHA3": {
+        "type": "Transitive",
+        "resolved": "1.1.0",
+        "contentHash": "n/C8WeUHKcdSbFN2cFFQLMYB5EImG/1K3IMAd7BfKegB3pw8rUy3Wqu/dkaQUI5+1rNhjgDAyElSQgIFoDf+Kg=="
+      }
+    }
+  }
+}

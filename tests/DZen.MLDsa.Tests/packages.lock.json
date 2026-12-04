@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net8.0": {
+      "SHA3": {
+        "type": "Transitive",
+        "resolved": "1.1.0",
+        "contentHash": "n/C8WeUHKcdSbFN2cFFQLMYB5EImG/1K3IMAd7BfKegB3pw8rUy3Wqu/dkaQUI5+1rNhjgDAyElSQgIFoDf+Kg=="
+      },
+      "dzen.mldsa": {
+        "type": "Project",
+        "dependencies": {
+          "SHA3": "[1.1.0, )"
+        }
+      }
+    }
+  }
+}

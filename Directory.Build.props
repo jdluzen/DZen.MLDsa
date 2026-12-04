@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <Deterministic>true</Deterministic>
+    <DeterministicTimestamp Condition="'$(DeterministicTimestamp)' == '' and '$(SOURCE_DATE_EPOCH)' == ''">315532800</DeterministicTimestamp>
+    <ContinuousIntegrationBuild Condition="'$(ContinuousIntegrationBuild)' == '' and '$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RestoreLockedMode Condition="'$(RestoreLockedMode)' == '' and '$(CI)' == 'true'">true</RestoreLockedMode>
+    <RestoreAdditionalProjectSources Condition="'$(MLDSAPackageFeed)' != ''">$(RestoreAdditionalProjectSources);$(MLDSAPackageFeed)</RestoreAdditionalProjectSources>
+  </PropertyGroup>
+</Project>
